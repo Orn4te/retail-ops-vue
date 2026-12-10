@@ -28,7 +28,7 @@ Temel odak noktası; karmaşık sunucu verilerini temiz bir servis ve çevirmen 
 
 ### 1. Aşama — Veri Okuma ve Filtreleme
 
-- [ ] Sunucudan ürün listesini asenkron olarak çekme (`GET`)
+- [x] Sunucudan ürün listesini asenkron olarak çekme (`GET`)
 - [ ] Yükleniyor (Loading), Hata (Error) ve Boş veri ekranı yönetimi
 - [ ] Dinamik parametreler ile ürün adı / barkod arama
 - [ ] Karmaşık ERP alan adlarını temiz veri modeline dönüştürme
