@@ -30,7 +30,7 @@ Temel odak noktası; karmaşık sunucu verilerini temiz bir servis ve çevirmen 
 
 - [x] Sunucudan ürün listesini asenkron olarak çekme (`GET`)
 - [x] Yükleniyor (Loading), Hata (Error) ve Boş veri ekranı yönetimi
-- [ ] Dinamik parametreler ile ürün adı / barkod arama
+- [x] Dinamik parametreler ile ürün adı / barkod arama
 - [ ] Karmaşık ERP alan adlarını temiz veri modeline dönüştürme
 
 ### 2. Aşama — Sunucuya Veri Yazma ve Doğrulama
