@@ -2,7 +2,7 @@
 
 import axios from 'axios'
 
-import {ref} from 'vue'
+import {ref,onMounted} from 'vue'
 
 const urunler = ref([])
 
@@ -13,6 +13,14 @@ const hataMesaji = ref("")
 const aranan = ref("")
 
 const aramaYapildi=ref(false)
+
+const sayfa=ref(1)
+
+const toplamUrun=ref(0)
+
+const sayfaBasi = 10
+
+onMounted(()=>{urunleriGetir()})
 
 const urunAra = async () => {
 
@@ -52,9 +60,15 @@ yukleniyor.value = true
 hataMesaji.value = ""
 
 try{
-  const cevap = await axios.get("https://dummyjson.com/products")
+  const cevap = await axios.get("https://dummyjson.com/products",{
+    params:{
+      limit:sayfaBasi,
+      skip:(sayfa.value-1)*sayfaBasi
+    }
+  })
 
 urunler.value = cevap.data.products
+toplamUrun.value=cevap.data.total
 
 } 
 catch(hata){
@@ -66,6 +80,22 @@ finally{
 }
 
 }
+
+const oncekiSayfa = async()=>{
+
+  if(sayfa.value>1){
+    sayfa.value-=1
+    urunleriGetir()
+  }
+}
+
+const sonrakiSayfa = async()=>{
+  if(sayfa.value*sayfaBasi<toplamUrun.value){
+    sayfa.value+=1
+    urunleriGetir()
+  }
+}
+
 </script>
 
 <template>
@@ -88,4 +118,12 @@ finally{
     <p>Ürün Fiyatı: {{ urun.price }} TL</p>
   </li>
   </ul>
+  <div style="display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 16px;">
+  <button :disabled="sayfa === 1 || yukleniyor" @click="oncekiSayfa">Önceki Sayfa</button>
+  <span>Sayfa: {{ sayfa }}</span>
+  <button :disabled="sayfa * sayfaBasi >= toplamUrun || yukleniyor" @click="sonrakiSayfa">Sonraki Sayfa</button>
+</div>
+
+    
+  
 </template>
